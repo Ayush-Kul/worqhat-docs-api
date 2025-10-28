@@ -1,7 +1,8 @@
 ---
-title: 'Update Data'
-description: 'Update records in a database table'
+title: "Update Data"
+description: "Update records in a database table"
 ---
+
 Updates records in the specified WorqDB table based on the provided `where` conditions. This endpoint allows you to modify existing records in your database by specifying which records to update and what data to change.
 
 ```endpoint
@@ -14,7 +15,7 @@ Imagine you have a database table with user information, and you need to change 
 
 ## When to Use Update Data
 
-You'll find this endpoint useful when you need to:
+You'll find this endpoint useful when you need to :
 
 - **Update user profiles**: Change names, emails, or other profile information
 - **Change status values**: Mark orders as "shipped" or tasks as "completed"
@@ -320,7 +321,8 @@ This example shows how to update all records that match a single condition (stat
 ## Request Body Explained
 
 <ParamField body="table" type="string" required>
-  The name of the table where you want to update records. For example, `users`, `products`, or `orders`.
+  The name of the table where you want to update records. For example, `users`,
+  `products`, or `orders`.
 </ParamField>
 
 <ParamField body="where" type="object" required>
@@ -342,11 +344,13 @@ This example shows how to update all records that match a single condition (stat
 </ResponseField>
 
 <ResponseField name="data" type="array">
-  An array containing the updated records with their new values. This shows you exactly what was changed in the database.
+  An array containing the updated records with their new values. This shows you
+  exactly what was changed in the database.
 </ResponseField>
 
 <ResponseField name="count" type="integer">
-  The number of records that were updated. If this is 0, it means no records matched your where conditions.
+  The number of records that were updated. If this is 0, it means no records
+  matched your where conditions.
 </ResponseField>
 
 <ResponseField name="executionTime" type="integer">
@@ -381,12 +385,12 @@ This example shows how to update all records that match a single condition (stat
 
 ## Common Errors and How to Fix Them
 
-| Error | Cause | Solution |
-|-------|-------|----------|
-| "Table not found" | The specified table doesn't exist | Check your table name for typos |
-| "No records matched the update criteria" | Your where conditions didn't match any records | Verify your where conditions are correct |
-| "Missing required field" | You didn't provide a required parameter | Make sure you include table, where, and data fields |
-| "Unauthorized" | Invalid or missing API key | Check that you're using a valid API key |
+| Error                                    | Cause                                          | Solution                                            |
+| ---------------------------------------- | ---------------------------------------------- | --------------------------------------------------- |
+| "Table not found"                        | The specified table doesn't exist              | Check your table name for typos                     |
+| "No records matched the update criteria" | Your where conditions didn't match any records | Verify your where conditions are correct            |
+| "Missing required field"                 | You didn't provide a required parameter        | Make sure you include table, where, and data fields |
+| "Unauthorized"                           | Invalid or missing API key                     | Check that you're using a valid API key             |
 
 ## Tips for Successful Updates
 
